@@ -1,5 +1,6 @@
 const express = require('express');
 const dotenv = require('dotenv');
+const path = require('path'); // ✅ Add this
 const connectDb = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
@@ -27,13 +28,17 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/tasks', commentRoutes);
 app.use('/api/notifications', notificationRoutes);
 
-app.get('/', (req, res) => {
-    res.json({msg: 'api is running'});
-})
-
 app.use('/api/users', userRoutes);
 app.use(errorHandler);
 
+// Serve frontend build
+app.use(express.static(path.join(__dirname, '../client/dist')));
+
+// Serve index.html on all unknown routes (for frontend routing)
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+});
+
 app.listen(process.env.PORT || 5000, () => {
-    console.log(`server is running on port ${process.env.PORT}`);
-})
+    console.log(`server is running on port ${process.env.PORT || 5000}`);
+});
