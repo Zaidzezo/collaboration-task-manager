@@ -11,6 +11,7 @@ const commentRoutes = require('./routes/commentRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const userRoutes = require('./routes/userRoutes');
 const cors = require('cors');
+const mongoose = require('mongoose');
 
 dotenv.config();
 connectDb();
